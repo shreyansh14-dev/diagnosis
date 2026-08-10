@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Desktop - 1</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    position: relative;
+    width: 1440px;
+    height: 1024px;
+  }
+
+  .submit-diagnosis-btn {
+    position: absolute;
+    left: 610px;
+    top: 486px;
+    width: 220px;
+    height: 52px;
+    background-color: #2563eb;
+    border: 1px solid #000000;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+
+  .submit-diagnosis-btn:hover {
+    background-color: #1d4ed8;
+  }
+
+  .submit-diagnosis-btn:active {
+    background-color: #1e40af;
+    transform: scale(0.98);
+  }
+
+  .placeholder-box {
+    position: absolute;
+    left: 976px;
+    top: 652px;
+    width: 88px;
+    height: 78px;
+    background-color: #ffffff;
+  }
+
+  .submit-diagnosis-btn.submitted {
+    background-color: #16a34a;
+    cursor: default;
+  }
+
+  .submit-diagnosis-btn.submitted:hover {
+    background-color: #16a34a;
+  }
+</style>
+</head>
+<body>
+  <button class="submit-diagnosis-btn" id="submitBtn">Submit Diagnosis</button>
+  <div class="placeholder-box"></div>
+
+  <script>
+    const submitBtn = document.getElementById('submitBtn');
+    let resetTimeout;
+
+    submitBtn.addEventListener('click', () => {
+      if (submitBtn.classList.contains('submitted')) return;
+
+      submitBtn.classList.add('submitted');
+      submitBtn.textContent = 'Diagnosis submitted ✓';
+
+      clearTimeout(resetTimeout);
+      resetTimeout = setTimeout(() => {
+        submitBtn.classList.remove('submitted');
+        submitBtn.textContent = 'Submit Diagnosis';
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
